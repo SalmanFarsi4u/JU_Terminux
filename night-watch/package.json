@@ -1,0 +1,20 @@
+{
+  "name": "night-watch",
+  "version": "0.1.0",
+  "description": "Night Watch: real-time rule engine API for RUET Byte City AI Hackathon, Mission 01",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/",
+    "replay": "node tests/night0.replay.js"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
