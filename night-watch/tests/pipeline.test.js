@@ -214,8 +214,7 @@ test('pipeline: HOLD capacity per Dhaka hour, INTERNAL transfers, and ANALYST_VE
 });
 
 test('Night 0 (P-03) exact replay in seq order', () => {
-  const night0Path =
-    'C:/Users/User/.gemini/antigravity/brain/64eb8c30-2695-4fd4-813d-fa42531142ad/scratch/spec/problem_set/Night_Watch_Night_0.json';
+  const night0Path = new URL('../data/Night_Watch_Night_0.json', import.meta.url);
   const night0 = JSON.parse(fs.readFileSync(night0Path, 'utf8'));
 
   // Compiled rulesets corresponding to Rule Language §1.7 example for P-03
