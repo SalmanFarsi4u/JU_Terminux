@@ -16,20 +16,24 @@
 //                                     exactly as they must go on the wire. The server sends them unchanged.
 //   pipeline.js
 //     processEvent(session, event) -> { status, body } | Promise<{ status, body }>
-//                                     Called by sequencing.js only, in seq order.
+//                                     Called by sequencing.js only, in seq order, through the
+//                                     processor built in processor.js (which compiles rules first).
 //   engine.js / features.js / compiler/index.js are used by pipeline.js, never by this file.
 import express from 'express';
 import { pathToFileURL } from 'node:url';
 import { parseBody, validateEvent, validateAccounts, unknownSession } from './validate.js';
 import * as sessionModule from './session.js';
 import * as sequencingModule from './sequencing.js';
+import { createProcessor } from './processor.js';
+
+const processor = createProcessor();
 
 const defaultDeps = {
   // Looked up lazily so the server still loads while a module is a placeholder.
   getSession: (id) => sessionModule.getSession(id),
   createSession: (event) => sessionModule.createSession(event),
   hasAccount: (session, accountId) => sessionModule.hasAccount(session, accountId),
-  submitEvent: (session, event) => sequencingModule.submitEvent(session, event),
+  submitEvent: (session, event) => sequencingModule.submitEvent(session, event, processor),
 };
 
 function sendError(res, result) {

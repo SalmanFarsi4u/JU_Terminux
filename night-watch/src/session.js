@@ -178,6 +178,18 @@ export function scheduleSessionExpiry(session, ttlMs = DEFAULT_SESSION_EXPIRY_MS
 }
 
 /**
+ * Check whether an account_id exists in the session's config.accounts.
+ * Used by the API layer for UNKNOWN_ACCOUNT validation.
+ *
+ * @param {object} session
+ * @param {string} accountId
+ * @returns {boolean}
+ */
+export function hasAccount(session, accountId) {
+  return session.accounts.has(accountId);
+}
+
+/**
  * Retrieve an account record from a session.
  *
  * @param {object} session
