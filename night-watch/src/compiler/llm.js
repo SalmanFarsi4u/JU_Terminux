@@ -1,8 +1,8 @@
 // Gemini / Groq API integration interface.
 
 const DEFAULT_TIMEOUT_MS = 3000;
-const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
-const DEFAULT_GROQ_MODEL = 'llama-3.3-70b-versatile';
+const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash';
+const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-120b';
 
 function parseJsonResponseText(rawText, providerName) {
   if (typeof rawText !== 'string' || !rawText.trim()) {
